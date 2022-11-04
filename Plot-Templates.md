@@ -150,3 +150,29 @@ plotTemplate[3]['Y'].SetTitle("").SetTitleSize(0.).SetLabelSize(0.);
 plotTemplate[2]['X'].SetTickLength(tickLengthPad2);
 plotTemplate[3]['X'].SetTickLength(tickLengthPad3);
 ```
+
+## Creating Your Own Templates
+Chances are high you want to create your own template(s) tailored to your own liking. Above it is mentioned that you can load and change the predifined plot templates, but you can also create your very own plot templates from scratch very easy. In genereal template plots must live in a figure group called `"PLOT_TEMPLATES"`. For instance the following lines will generate an example template plot called `"myPlotTemplate"`:
+```c++
+{ // -----------------------------------------------------------------------
+  Plot plotTemplate("myPlotTemplate", "PLOT_TEMPLATES");
+  plotManager.AddPlotTemplate(plotTemplate);
+} // -----------------------------------------------------------------------
+```
+The last line is needed to add this new plot template to the plot manager.
+Currently this is an empty template which just has the name `"myPlotTemplate"` and is added to the plot manager.
+Now in the following we want to add some core features, like the dimensions of the canvas, making the canvas transparent and some good default colors:
+```c++
+{ // -----------------------------------------------------------------------
+  Plot plotTemplate("myPlotTemplate", "PLOT_TEMPLATES");
+  plotTemplate.SetDimensions(710, 710, true);
+  plotTemplate.SetTransparent();
+  plotTemplate[0].SetFrameFill(10, 1001);
+  vector<int16_t> goodColors = {kBlack, kBlue + 1, kRed + 1};
+  plotTemplate[0].SetDefaultMarkerColors(goodColors);
+  plotTemplate[0].SetDefaultLineColors(goodColors);
+  plotTemplate[0].SetDefaultFillColors(goodColors);
+  plotManager.AddPlotTemplate(plotTemplate);
+} // -----------------------------------------------------------------------
+```
+To see all the possible options take a look at the documentation of the [Plot class](https://scirooplot.github.io/SciRooPlot/Plot_8h_source.html#l00078).
