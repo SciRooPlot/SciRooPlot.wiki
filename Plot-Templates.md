@@ -151,7 +151,7 @@ plotTemplate[2]['X'].SetTickLength(tickLengthPad2);
 plotTemplate[3]['X'].SetTickLength(tickLengthPad3);
 ```
 
-## Creating Your Own Templates
+# Creating Your Own Templates
 Chances are high you want to create your own template(s) tailored to your own liking. Above it is mentioned that you can load and change the predifined plot templates, but you can also create your very own plot templates from scratch very easy. In genereal template plots must live in a figure group called `"PLOT_TEMPLATES"`. For instance the following lines will generate an example template plot called `"myPlotTemplate"`:
 ```c++
 { // -----------------------------------------------------------------------
