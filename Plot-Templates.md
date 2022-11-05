@@ -175,4 +175,5 @@ Now in the following we want to add some core features, like the dimensions of t
   plotManager.AddPlotTemplate(plotTemplate);
 } // -----------------------------------------------------------------------
 ```
+Note the number in [] stands for the pad. They are, however, not as most things in computing numbered beginning from 0 onward, but start at 1. The number 0 is assigned to global changes which effect all pads. So in the above case since we only have a single pad we could subsitute the 0 with 1 and the result would be identical.  
 To see all the possible options take a look at the documentation of the [Plot class](https://scirooplot.github.io/SciRooPlot/Plot_8h_source.html#l00078).
