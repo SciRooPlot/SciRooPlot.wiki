@@ -21,6 +21,8 @@ To get the optimal out of the predifined plot templates one should provide a scr
 ```c++
 Plot PlotManager::GetPlotTemplate(const string& plotTemplateName, double_t screenResolution)
 ```
+[See this](https://github.com/SciRooPlot/SciRooPlot/blob/master/src/PlotManager.cxx#L938-L953)
+
 ### 1d
 ```c++
 plot Template.SetTransparent();
